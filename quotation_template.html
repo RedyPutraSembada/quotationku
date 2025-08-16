@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Quotation Template</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            font-size: 12px;
+        }
+        .download-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+        .download-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+        .download-btn:hover {
+            background-color: #45a049;
+        }
+        .download-btn.pdf {
+            background-color: #f44336;
+        }
+        .download-btn.pdf:hover {
+            background-color: #da190b;
+        }
+        .download-btn.word {
+            background-color: #2196F3;
+        }
+        .download-btn.word:hover {
+            background-color: #0b7dda;
+        }
+        @media print {
+            .download-buttons {
+                display: none;
+            }
+        }
+        .header {
+            border: 2px solid black;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .header-info {
+            margin-bottom: 5px;
+        }
+        .quotation-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+        }
+        .date {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .warranty-info {
+            background-color: black;
+            color: white;
+            padding: 5px;
+            margin-bottom: 2px;
+        }
+        .warranty-detail {
+            border: 1px solid black;
+            padding: 5px;
+            margin-bottom: 2px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: black;
+            color: white;
+            font-weight: bold;
+        }
+        .center {
+            text-align: center;
+        }
+        .right {
+            text-align: right;
+        }
+        .total-row {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        .payment-info {
+            border: 1px solid black;
+            padding: 10px;
+            margin-top: 20px;
+            width: 40%;
+        }
+        .signature-section {
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+    <script>
+        function downloadAsPDF() {
+            window.print();
+        }
+        
+        function downloadAsWord() {
+            var content = document.documentElement.outerHTML;
+            var blob = new Blob([content], {
+                type: 'application/msword'
+            });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'quotation_' + new Date().toISOString().slice(0,10) + '.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function downloadAsHTML() {
+            var content = document.documentElement.outerHTML;
+            var blob = new Blob([content], {
+                type: 'text/html'
+            });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'quotation_' + new Date().toISOString().slice(0,10) + '.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function copyToClipboard() {
+            var content = document.querySelector('body').innerHTML;
+            navigator.clipboard.writeText(content).then(function() {
+                alert('Template berhasil disalin ke clipboard! Paste ke Word/Excel.');
+            }).catch(function() {
+                alert('Gagal menyalin. Silakan copy manual dengan Ctrl+A, Ctrl+C');
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Download Buttons -->
+    <div class="download-buttons">
+        <button class="download-btn pdf" onclick="downloadAsPDF()" title="Download as PDF">
+            📄 Download PDF
+        </button>
+        <button class="download-btn word" onclick="downloadAsWord()" title="Download as Word">
+            📝 Download Word
+        </button>
+        <button class="download-btn" onclick="downloadAsHTML()" title="Download as HTML">
+            🌐 Download HTML
+        </button>
+        <button class="download-btn" onclick="copyToClipboard()" title="Copy to Clipboard">
+            📋 Copy
+        </button>
+    </div>
+
+    <div class="header">
+        <div class="header-info">
+            <strong>Redy Putra Sembada</strong><br>
+            Jl.cibeureum gg.batas rt 01/11<br>
+            no. 46
+        </div>
+        <div style="margin-top: 15px;">
+            <strong>To:</strong><br>
+            PT Ancora Indonesia Resources Tbk
+        </div>
+    </div>
+
+    <div class="quotation-title">Quotation</div>
+    <div class="date">2 Juni 2025</div>
+
+    <div class="warranty-info">Deskripsi</div>
+    <div class="warranty-detail">Garansi Jasa 1 Bulan</div>
+    <div class="warranty-detail">DP (60%) saat quotation disetujui</div>
+    <div class="warranty-detail">Pelunasan (40%) saat pekerjaan selesai dan berfungsi dengan baik</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>List No Sheets</th>
+                <th>Fitur</th>
+                <th>Detail Fitur</th>
+                <th>Harga Satuan (Rp)</th>
+                <th>Jumlah (Rp)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">1</td>
+                <td class="center">14,15</td>
+                <td>Piagam Audit Internal</td>
+                <td>
+                    <strong>Frontend :</strong><br>
+                    - Tambahan sub menu di perangkat tata kelola dibawah Komite Nominasi dan Remunerasi dengan nama menu "Internal Audit Unit"<br>
+                    - Tampilan Halaman Internal Audit Unit<br><br>
+                    <strong>Backend :</strong><br>
+                    - Menu baru "Internal Audit Unit" untuk dinamis content
+                </td>
+                <td class="right">
+                    Rp 300.000<br>
+                    Rp 800.000<br><br>
+                    Rp 1.400.000
+                </td>
+                <td class="right">Rp 2.500.000</td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td class="center">16</td>
+                <td>Corporate Action</td>
+                <td>
+                    <strong>Frontend :</strong><br>
+                    - Tampilan Group Pertahun<br><br>
+                    <strong>Frontend :</strong><br>
+                    - perubahan dan penyesuaian API
+                </td>
+                <td class="right">
+                    Rp 600.000<br><br>
+                    Rp 450.000
+                </td>
+                <td class="right">Rp 1.050.000</td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td class="center">24</td>
+                <td>Ruang Media</td>
+                <td>
+                    <strong>Frontend :</strong><br>
+                    - Ruang media dari Footer dipindahkan menunya diatas, disebelah Tata Kelola Perusahaan
+                </td>
+                <td class="right">Rp 200.000</td>
+                <td class="right">Rp 200.000</td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td class="center">26</td>
+                <td>Tentang Kami</td>
+                <td>
+                    <strong>Frontend :</strong><br>
+                    - Tambahan sub menu Profile Manajemen
+                </td>
+                <td class="right">Rp 250.000</td>
+                <td class="right">Rp 250.000</td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td class="center">13</td>
+                <td>Profesi penunjang: Akuntan Publik & Biro Administrasi Efek</td>
+                <td>?</td>
+                <td class="right">Rp 500.000</td>
+                <td class="right">Rp 500.000</td>
+            </tr>
+            <tr>
+                <td class="center">6</td>
+                <td class="center">-</td>
+                <td>Management Employee</td>
+                <td>
+                    <strong>Frontend :</strong><br>
+                    - Tampilan Employee<br><br>
+                    <strong>Backend :</strong><br>
+                    - Menu Dashboard Employee<br>
+                    - API & Database Management Employee
+                </td>
+                <td class="right">Rp 5.000.000</td>
+                <td class="right">Rp 5.000.000</td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="5" class="right"><strong>Total</strong></td>
+                <td class="right"><strong>Rp 9.500.000</strong></td>
+            </tr>
+            <tr>
+                <td class="center">7</td>
+                <td class="center">-</td>
+                <td>Deploy Staging Backend Dashboard</td>
+                <td>
+                    * membuat versi staging pada aplikasi ancora dashboard<br><br>
+                    * membuat versi staging pada aplikasi ancora landing page
+                </td>
+                <td class="right">
+                    Rp 1.100.000<br><br>
+                    Rp 900.000
+                </td>
+                <td class="right">Rp 2.000.000</td>
+            </tr>
+            <tr class="total-row">
+                <td colspan="5" class="right"><strong>Total Keseluruhan</strong></td>
+                <td class="right"><strong>Rp 11.500.000</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+        <div class="payment-info">
+            <strong>Payment to:</strong><br>
+            Redy Putra Sembada<br>
+            BCA<br>
+            0061449221
+        </div>
+        
+        <div class="signature-section">
+            <div>Bogor, 2 Juni 2025</div>
+            <br><br><br>
+            <div><strong>Redy Putra Sembada</strong></div>
+        </div>
+    </div>
+</body>
+</html>
